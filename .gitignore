@@ -11,3 +11,5 @@ artifacts/**/*.sqlite
 artifacts/ollama/
 artifacts/mock/
 TODO.md
+.claude/
+.agents/
