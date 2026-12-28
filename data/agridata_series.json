@@ -1,0 +1,9 @@
+{
+  "_comment": "Which EU Agri-food Data Portal series stands for each catalogue product. Public data: https://agridata.ec.europa.eu. Filters checked against the raw answers of 2026-12-27.",
+  "series": [
+    {"product_id": "P-FARINE-T55", "endpoint": "cereal/prices", "params": {"memberStateCodes": "FR"}, "filters": {"productName": "Milling wheat", "marketName": "Rouen", "stageName": "Rendu Port - Delivered"}, "proxy": "milling wheat delivered to Rouen port (longest French series); no flour series"},
+    {"product_id": "P-SUCRE", "endpoint": "sugar/prices", "params": {}, "filters": {"sugarRegion": "EU Average", "contractType": "Monthly data"}, "proxy": "EU average white sugar price, monthly data (published about four months late)"},
+    {"product_id": "P-BEURRE", "endpoint": "dairy/prices", "params": {"memberStateCodes": "FR"}, "filters": {"product": "Butter"}, "proxy": "French butter, weekly prices averaged by month"},
+    {"product_id": "P-OEUF", "endpoint": "poultry/egg/prices", "params": {"memberStateCodes": "FR"}, "filters": {"farmingMethod": "Cage"}, "proxy": "table eggs from caged hens, the only continuous series and the closest to industrial egg products; free-range and organic cost 30 % and 100 % more; no liquid egg series"}
+  ]
+}

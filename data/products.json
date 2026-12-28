@@ -1,0 +1,7 @@
+[
+  {"product_id": "P-FARINE-T55", "label": "Farine de blé T55", "aliases": ["farine", "farine t55", "farine de blé", "wheat flour"], "unit": "t"},
+  {"product_id": "P-SUCRE", "label": "Sucre blanc cristallisé", "aliases": ["sucre", "sucre blanc", "sugar"], "unit": "t"},
+  {"product_id": "P-BEURRE", "label": "Beurre doux 82 % MG", "aliases": ["beurre", "beurre doux", "butter"], "unit": "t"},
+  {"product_id": "P-OEUF", "label": "Oeuf entier liquide pasteurisé", "aliases": ["oeuf", "oeufs", "oeuf liquide", "ovoproduit", "egg"], "unit": "t"},
+  {"product_id": "P-CHOCO", "label": "Chocolat noir de couverture 55 %", "aliases": ["chocolat", "chocolat noir", "couverture", "chocolate"], "unit": "t"}
+]

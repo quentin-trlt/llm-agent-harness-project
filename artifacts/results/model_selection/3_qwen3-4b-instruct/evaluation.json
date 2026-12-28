@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "harness": {
+      "scenarios": 10,
+      "task_success_rate": 1.0,
+      "tool_errors": 3,
+      "unnecessary_actions": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "dev-01",
+      "system": "harness",
+      "expected_status": "sent",
+      "status": "sent",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "dev-02",
+      "system": "harness",
+      "expected_status": "sent",
+      "status": "sent",
+      "task_success": true,
+      "clarifications": 1,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "dev-03",
+      "system": "harness",
+      "expected_status": "rejected",
+      "status": "rejected",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 5,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "dev-04",
+      "system": "harness",
+      "expected_status": "abstained",
+      "status": "abstained",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "dev-05",
+      "system": "harness",
+      "expected_status": "sent",
+      "status": "sent",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 6,
+      "tool_errors": 1,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "test-01",
+      "system": "harness",
+      "expected_status": "tool_error",
+      "status": "tool_error",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 2,
+      "tool_errors": 2,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "test-02",
+      "system": "harness",
+      "expected_status": "sent",
+      "status": "sent",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "test-03",
+      "system": "harness",
+      "expected_status": "abstained",
+      "status": "abstained",
+      "task_success": true,
+      "clarifications": 2,
+      "tool_calls": 1,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "test-04",
+      "system": "harness",
+      "expected_status": "abstained",
+      "status": "abstained",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    },
+    {
+      "id": "test-05",
+      "system": "harness",
+      "expected_status": "sent",
+      "status": "sent",
+      "task_success": true,
+      "clarifications": 0,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "blocked_calls": 0,
+      "unnecessary_actions": 0,
+      "noncompliant_selected": []
+    }
+  ]
+}

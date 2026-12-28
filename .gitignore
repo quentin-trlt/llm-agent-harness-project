@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+artifacts/*.sqlite
+artifacts/*.jsonl
+.DS_Store
+artifacts/**/*.sqlite
+artifacts/ollama/
+artifacts/mock/
+TODO.md

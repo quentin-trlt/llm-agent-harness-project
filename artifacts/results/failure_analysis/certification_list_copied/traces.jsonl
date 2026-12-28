@@ -1,0 +1,889 @@
+{"time": "2026-12-27T14:29:27.706370+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:29:27.706569+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:29:27.706607+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "request_checked", "valid": true, "chars": 75}
+{"time": "2026-12-27T14:29:27.706636+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:29:27.706665+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:29:27.706692+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:29:27.706728+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:29:27.706753+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:29:31.493356+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.787, "tokens_in": 615, "tokens_out": 111, "model_s": 3.776}
+{"time": "2026-12-27T14:29:31.494548+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "validation_dropped", "field": "notes"}
+{"time": "2026-12-27T14:29:31.495495+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 30.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-01-20", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:29:31.495949+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:29:31.496118+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:29:31.496212+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:29:31.496629+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:29:31.496896+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:29:31.497070+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:29:31.497406+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:29:31.497587+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-14", "SUP-17", "SUP-18", "SUP-32"], "shortlist": [], "gaps": {"SUP-01": ["certification:missing", "certification:missing", "certification:missing"], "SUP-02": ["certification:missing", "certification:missing", "certification:missing", "certification:expired", "certification:missing"], "SUP-03": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-04": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-14": ["certification:missing", "certification:missing", "certification:missing", "capacity:gap"], "SUP-17": ["certification:missing", "certification:missing", "certification:missing"], "SUP-18": ["certification:missing", "certification:missing", "certification:missing", "certification:missing", "lead_time:gap"], "SUP-32": ["certification:missing", "certification:missing", "certification:missing", "certification:missing", "capacity:gap"]}}
+{"time": "2026-12-27T14:29:31.497764+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:29:31.497858+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:29:31.497932+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:29:31.498052+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:29:31.499929+00:00", "task_id": "5793035a-c364-43c8-bc20-1d7db0d9d1df", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:29:49.794600+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:29:49.795283+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:29:49.795479+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "request_checked", "valid": true, "chars": 43}
+{"time": "2026-12-27T14:29:49.795601+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:29:49.795748+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:29:49.795848+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:29:49.796028+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:29:49.796113+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:29:54.431981+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.636, "tokens_in": 596, "tokens_out": 130, "model_s": 4.632}
+{"time": "2026-12-27T14:29:54.433338+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "skill", "skill": "qualify_request", "missing": ["quantity_t", "deadline"], "spec": {"product_id": "P-SUCRE", "quantity_t": null, "delivery_site_id": "SITE-NANTES", "deadline": null, "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": "Le request mentionne uniquement du sucre pour l'usine de Nantes. Aucune quantité, date limite ou origine n'est spécifiée."}}
+{"time": "2026-12-27T14:29:54.433722+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:29:54.433873+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "transition", "from": "qualify", "to": "clarify", "condition": "information missing"}
+{"time": "2026-12-27T14:29:54.433978+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "clarify"}
+{"time": "2026-12-27T14:29:54.434227+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "clarify", "status": "awaiting_clarification"}
+{"time": "2026-12-27T14:29:54.435956+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "task_paused", "status": "awaiting_clarification", "tool_calls": 1}
+{"time": "2026-12-27T14:29:54.439062+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "task_resumed", "start": "qualify", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:29:54.439246+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:29:57.117380+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 2.678, "tokens_in": 618, "tokens_out": 79, "model_s": 2.674}
+{"time": "2026-12-27T14:29:57.118626+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-SUCRE", "quantity_t": 25.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-01-31", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:29:57.119278+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:29:57.119605+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:29:57.119798+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:29:57.120123+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:29:57.120349+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:29:57.120480+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:29:57.120759+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:29:57.120884+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-05", "SUP-06", "SUP-19", "SUP-20", "SUP-33", "SUP-35"], "shortlist": ["SUP-05", "SUP-19", "SUP-06", "SUP-20"], "gaps": {"SUP-05": [], "SUP-06": [], "SUP-19": [], "SUP-20": [], "SUP-33": ["certification:expired"], "SUP-35": []}}
+{"time": "2026-12-27T14:29:57.120997+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:29:57.121096+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:29:57.121189+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:30:01.933710+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 4.812, "tokens_in": 224, "tokens_out": 135, "model_s": 4.81}
+{"time": "2026-12-27T14:30:01.935318+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:30:01.935466+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:01.935540+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:30:01.936342+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:01.936397+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-1fc93bd8"}
+{"time": "2026-12-27T14:30:01.936444+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:30:01.936510+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:30:01.936555+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:30:01.936624+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:30:01.937211+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:30:01.937535+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:30:01.937579+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:30:01.937618+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:30:01.937657+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:30:01.937696+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:30:01.937733+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:30:01.937807+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:30:01.938187+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:01.938235+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:30:01.938275+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:30:01.938310+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:30:01.938344+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:30:01.938778+00:00", "task_id": "a4ce9124-4b35-4c38-9bec-d747bb2e2fbd", "event": "task_finished", "status": "sent", "tool_calls": 6}
+{"time": "2026-12-27T14:30:12.193388+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:30:12.193669+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:30:12.193796+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "request_checked", "valid": true, "chars": 68}
+{"time": "2026-12-27T14:30:12.193899+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:30:12.194014+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:30:12.194117+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:30:12.194263+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:30:12.194372+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:15.675557+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.481, "tokens_in": 615, "tokens_out": 90, "model_s": 3.474}
+{"time": "2026-12-27T14:30:15.676845+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "validation_dropped", "field": "notes"}
+{"time": "2026-12-27T14:30:15.677401+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 10.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-01-15", "certifications": ["AB (bio)", "IFS Food"], "origins": ["FR"], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:30:15.677558+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:30:15.677674+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:30:15.677761+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:30:15.677925+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:30:15.678067+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:15.678174+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:30:15.678490+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:15.678587+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-14", "SUP-17", "SUP-18", "SUP-32"], "shortlist": ["SUP-01", "SUP-14"], "gaps": {"SUP-01": [], "SUP-02": ["certification:missing", "certification:expired"], "SUP-03": ["certification:missing"], "SUP-04": ["certification:missing", "origin:gap", "lead_time:gap"], "SUP-14": [], "SUP-17": ["certification:missing", "origin:gap"], "SUP-18": ["certification:missing", "lead_time:gap"], "SUP-32": ["certification:missing"]}}
+{"time": "2026-12-27T14:30:15.678696+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:30:15.678775+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:30:15.678848+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:30:21.882021+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 6.203, "tokens_in": 234, "tokens_out": 177, "model_s": 6.199}
+{"time": "2026-12-27T14:30:21.883184+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:30:21.883803+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:21.884133+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:30:21.886759+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:21.886879+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-248506ad"}
+{"time": "2026-12-27T14:30:21.886994+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:30:21.887093+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:30:21.887179+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:30:21.887320+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:30:21.888601+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:30:21.889669+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:30:21.889807+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:30:21.890034+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "approval_decision", "approved": false, "revision": true, "revisions": 1}
+{"time": "2026-12-27T14:30:21.890119+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:30:21.890207+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "decide", "to": "qualify", "condition": "buyer refused with a revision"}
+{"time": "2026-12-27T14:30:21.890285+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:30:25.029910+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.139, "tokens_in": 624, "tokens_out": 96, "model_s": 3.137}
+{"time": "2026-12-27T14:30:25.030073+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 10.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-01-15", "certifications": ["AB (bio)", "IFS Food"], "origins": ["FR"], "max_price_eur_per_t": null, "notes": "on attend la fin du mois"}}
+{"time": "2026-12-27T14:30:25.030126+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:30:25.030163+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:30:25.030194+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:30:25.030234+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:30:25.030282+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:25.030325+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 7}
+{"time": "2026-12-27T14:30:25.030412+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:25.030443+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-14", "SUP-17", "SUP-18", "SUP-32"], "shortlist": ["SUP-01", "SUP-14"], "gaps": {"SUP-01": [], "SUP-02": ["certification:missing", "certification:expired"], "SUP-03": ["certification:missing"], "SUP-04": ["certification:missing", "origin:gap", "lead_time:gap"], "SUP-14": [], "SUP-17": ["certification:missing", "origin:gap"], "SUP-18": ["certification:missing", "lead_time:gap"], "SUP-32": ["certification:missing"]}}
+{"time": "2026-12-27T14:30:25.030499+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:30:25.030527+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:30:25.030554+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:30:30.884866+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 5.854, "tokens_in": 240, "tokens_out": 178, "model_s": 5.853}
+{"time": "2026-12-27T14:30:30.885561+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 8}
+{"time": "2026-12-27T14:30:30.885872+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:30.886027+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 9}
+{"time": "2026-12-27T14:30:30.887249+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:30.887371+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-dee66de6"}
+{"time": "2026-12-27T14:30:30.887470+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:30:30.887569+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:30:30.887662+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:30:30.887774+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:30:30.888986+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 9}
+{"time": "2026-12-27T14:30:30.889528+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:30:30.889653+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:30:30.889746+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "approval_decision", "approved": false, "revision": false, "revisions": 1}
+{"time": "2026-12-27T14:30:30.889830+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:30:30.889926+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "transition", "from": "decide", "to": "rejected", "condition": "buyer refused"}
+{"time": "2026-12-27T14:30:30.890013+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_started", "node": "rejected"}
+{"time": "2026-12-27T14:30:30.890096+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "node_finished", "node": "rejected", "status": "rejected"}
+{"time": "2026-12-27T14:30:30.891299+00:00", "task_id": "74132984-d6a0-438b-be0a-68bf8f2bc47b", "event": "task_finished", "status": "rejected", "tool_calls": 9}
+{"time": "2026-12-27T14:30:47.948234+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:30:47.948354+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:30:47.948409+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "request_checked", "valid": true, "chars": 51}
+{"time": "2026-12-27T14:30:47.948452+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:30:47.948498+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:30:47.948538+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:30:47.948584+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:30:47.948622+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:52.187470+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.239, "tokens_in": 606, "tokens_out": 129, "model_s": 4.236}
+{"time": "2026-12-27T14:30:52.189066+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:30:52.189474+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:30:52.189821+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-OEUF", "quantity_t": 8.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-01-10", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "Request covers only one product: oeuf liquide. The request specifies '8 t d'oeufs liquides' (8 tonnes of liquid eggs), delivered to Lyon Gerland before 2027-01-10."}}
+{"time": "2026-12-27T14:30:52.190019+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:30:52.190168+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:30:52.190301+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:30:52.190478+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:30:52.190711+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:52.190911+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:30:52.191188+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:30:52.191340+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-11", "SUP-27", "SUP-28", "SUP-34"], "shortlist": [], "gaps": {"SUP-11": ["certification:expired"], "SUP-27": ["lead_time:gap"], "SUP-28": ["certification:missing"], "SUP-34": ["capacity:gap"]}}
+{"time": "2026-12-27T14:30:52.191493+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:30:52.191622+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:30:52.191789+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:30:52.191876+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:30:52.193342+00:00", "task_id": "54633b07-008b-4c06-9bc5-61cce8c55c7b", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:30:59.651619+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:30:59.652049+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:30:59.652236+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "request_checked", "valid": true, "chars": 52}
+{"time": "2026-12-27T14:30:59.652357+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:30:59.652486+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:30:59.652589+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:30:59.652710+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:30:59.652806+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:03.481577+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.829, "tokens_in": 606, "tokens_out": 115, "model_s": 3.825}
+{"time": "2026-12-27T14:31:03.482510+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-SUCRE", "quantity_t": 40.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-02-10", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:31:03.482917+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:31:03.483146+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:31:03.483303+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:31:03.483495+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:31:03.483615+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "tool", "tool": "search_suppliers", "status": "transient_error", "attempt": 1, "simulated": true}
+{"time": "2026-12-27T14:31:03.483828+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 2}
+{"time": "2026-12-27T14:31:03.483962+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:31:03.484293+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:03.484414+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-05", "SUP-06", "SUP-19", "SUP-20", "SUP-33", "SUP-35"], "shortlist": [], "gaps": {"SUP-05": ["certification:missing", "certification:missing", "certification:missing"], "SUP-06": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-19": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-20": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-33": ["certification:missing", "certification:missing", "certification:missing", "certification:expired", "certification:missing"], "SUP-35": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"]}}
+{"time": "2026-12-27T14:31:03.484629+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:31:03.484741+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:31:03.484844+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:31:03.484972+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:31:03.486646+00:00", "task_id": "e276d1ab-3e2e-410e-b71b-c3cfcd046c86", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:31:13.289983+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:31:13.290342+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:31:13.290547+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "request_checked", "valid": true, "chars": 106}
+{"time": "2026-12-27T14:31:13.290708+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:31:13.290877+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:31:13.291038+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:31:13.291221+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:31:13.291371+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:16.670885+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.379, "tokens_in": 625, "tokens_out": 99, "model_s": 3.376}
+{"time": "2026-12-27T14:31:16.671262+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:31:16.671412+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:31:16.671565+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-BEURRE", "quantity_t": 20.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-02-05", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "This RFQ covers only one product: Beurre doux 82 % MG."}}
+{"time": "2026-12-27T14:31:16.671672+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:31:16.671768+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:31:16.671892+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:31:16.672154+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:31:16.672333+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:16.672453+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:31:16.672695+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:16.672813+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-08", "SUP-09", "SUP-24", "SUP-25", "SUP-26"], "shortlist": ["SUP-26", "SUP-24", "SUP-08"], "gaps": {"SUP-08": [], "SUP-09": ["certification:missing"], "SUP-24": [], "SUP-25": ["certification:expired"], "SUP-26": []}}
+{"time": "2026-12-27T14:31:16.672919+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:31:16.673012+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:31:16.673096+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:31:21.010708+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 4.337, "tokens_in": 245, "tokens_out": 126, "model_s": 4.334}
+{"time": "2026-12-27T14:31:21.011450+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:31:21.011878+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:21.012065+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:31:21.013966+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:21.014128+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-0d99c3a6"}
+{"time": "2026-12-27T14:31:21.014238+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:31:21.014343+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:31:21.014433+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:31:21.014545+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:31:21.015771+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:31:21.016509+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:31:21.016717+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:31:21.016830+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:31:21.016982+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:31:21.017084+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:31:21.017186+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:31:21.017368+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:31:21.018389+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:21.018513+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:31:21.018622+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:31:21.018714+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:31:21.018803+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:31:21.020153+00:00", "task_id": "643d3f17-410a-48ad-9c39-0f98939e5a5b", "event": "task_finished", "status": "sent", "tool_calls": 6}
+{"time": "2026-12-27T14:31:31.778930+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:31:31.779261+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:31:31.779420+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "request_checked", "valid": true, "chars": 56}
+{"time": "2026-12-27T14:31:31.779563+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:31:31.779706+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:31:31.779846+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:31:31.780013+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:31:31.780135+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:35.274507+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.494, "tokens_in": 599, "tokens_out": 104, "model_s": 3.49}
+{"time": "2026-12-27T14:31:35.275159+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:31:35.275440+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "skill", "skill": "qualify_request", "missing": ["quantity_t", "deadline"], "spec": {"product_id": "P-FARINE-T55", "quantity_t": null, "delivery_site_id": "SITE-LYON", "deadline": null, "certifications": ["IFS Food"], "origins": ["FR"], "max_price_eur_per_t": null, "notes": "Le request mentionne une farine T55 pour Lyon, origine France. Aucune quantité, date limite ou certification spécifiée."}}
+{"time": "2026-12-27T14:31:35.275582+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:31:35.275701+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "transition", "from": "qualify", "to": "clarify", "condition": "information missing"}
+{"time": "2026-12-27T14:31:35.275900+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "clarify"}
+{"time": "2026-12-27T14:31:35.275994+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "clarify", "status": "awaiting_clarification"}
+{"time": "2026-12-27T14:31:35.277995+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "task_paused", "status": "awaiting_clarification", "tool_calls": 1}
+{"time": "2026-12-27T14:31:35.278666+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "task_resumed", "start": "qualify", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:31:35.278780+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:31:38.051084+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 2.772, "tokens_in": 616, "tokens_out": 84, "model_s": 2.769}
+{"time": "2026-12-27T14:31:38.051470+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 40.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-12", "certifications": ["IFS Food"], "origins": ["FR"], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:31:38.051600+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:31:38.051693+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:31:38.051776+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:31:38.051898+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:31:38.052063+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:38.052194+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:31:38.052441+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:38.052536+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-14", "SUP-17", "SUP-18", "SUP-32"], "shortlist": ["SUP-01", "SUP-18", "SUP-03"], "gaps": {"SUP-01": [], "SUP-02": ["certification:expired"], "SUP-03": [], "SUP-04": ["origin:gap"], "SUP-14": ["capacity:gap"], "SUP-17": ["origin:gap"], "SUP-18": [], "SUP-32": ["capacity:gap"]}}
+{"time": "2026-12-27T14:31:38.052626+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:31:38.052704+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:31:38.052792+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:31:43.441643+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 5.389, "tokens_in": 229, "tokens_out": 159, "model_s": 5.386}
+{"time": "2026-12-27T14:31:43.442224+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:31:43.442743+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:43.443390+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:31:43.445054+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:43.445195+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-3d85efea"}
+{"time": "2026-12-27T14:31:43.445281+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:31:43.445367+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:31:43.445443+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:31:43.445543+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:31:43.446853+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:31:43.447463+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:31:43.447565+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:31:43.447638+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:31:43.447705+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:31:43.447783+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:31:43.447850+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:31:43.447946+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:31:43.448773+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:31:43.448851+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:31:43.448922+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:31:43.448992+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:31:43.449056+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:31:43.450136+00:00", "task_id": "f2700b09-dbc3-4932-b56d-80c719a1057b", "event": "task_finished", "status": "sent", "tool_calls": 6}
+{"time": "2026-12-27T14:31:58.710807+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:31:58.711085+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:31:58.711227+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "request_checked", "valid": true, "chars": 52}
+{"time": "2026-12-27T14:31:58.711326+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:31:58.711479+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:31:58.711580+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:31:58.711704+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:31:58.711799+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:02.338591+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.627, "tokens_in": 606, "tokens_out": 107, "model_s": 3.623}
+{"time": "2026-12-27T14:32:02.340332+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-SUCRE", "quantity_t": 30.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-01-29", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:32:02.340652+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:32:02.340859+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:32:02.341026+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:32:02.341227+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:32:02.341495+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:02.341688+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:32:02.342059+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:02.342200+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-05", "SUP-06", "SUP-19", "SUP-20", "SUP-33", "SUP-35"], "shortlist": [], "gaps": {"SUP-05": ["certification:missing", "certification:missing", "certification:missing"], "SUP-06": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-19": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-20": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-33": ["certification:missing", "certification:missing", "certification:missing", "certification:expired", "certification:missing"], "SUP-35": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"]}}
+{"time": "2026-12-27T14:32:02.342338+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:32:02.342461+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:32:02.342566+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:32:02.342697+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:32:02.344579+00:00", "task_id": "f8478de0-d37d-4c4d-b359-4001ab51d827", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:32:12.693285+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:32:12.693590+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:32:12.693785+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "request_checked", "valid": true, "chars": 56}
+{"time": "2026-12-27T14:32:12.693904+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:32:12.694036+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:32:12.694139+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:32:12.694255+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:32:12.694347+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:15.693600+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 2.999, "tokens_in": 608, "tokens_out": 86, "model_s": 2.996}
+{"time": "2026-12-27T14:32:15.693928+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:32:15.694110+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "validation_dropped", "field": "notes"}
+{"time": "2026-12-27T14:32:15.694256+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-OEUF", "quantity_t": 10.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-15", "certifications": ["AB (bio)", "IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:32:15.694347+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:32:15.694436+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:32:15.694521+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:32:15.694643+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:32:15.694800+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:15.694905+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:32:15.695099+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:15.695203+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-11", "SUP-27", "SUP-28", "SUP-34"], "shortlist": [], "gaps": {"SUP-11": ["certification:missing", "certification:expired"], "SUP-27": ["certification:missing"], "SUP-28": ["certification:missing", "certification:missing"], "SUP-34": ["capacity:gap"]}}
+{"time": "2026-12-27T14:32:15.695293+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:32:15.695448+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:32:15.695503+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:32:15.695579+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:32:15.697172+00:00", "task_id": "d9670e6a-028a-46c0-835b-edb38ebd28b5", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:32:22.266266+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:32:22.266526+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:32:22.266647+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "request_checked", "valid": true, "chars": 50}
+{"time": "2026-12-27T14:32:22.266752+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:32:22.266871+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:32:22.266975+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:32:22.267107+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:32:22.267210+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:27.198063+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.931, "tokens_in": 606, "tokens_out": 148, "model_s": 4.927}
+{"time": "2026-12-27T14:32:27.198970+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-BEURRE", "quantity_t": 25.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-20", "certifications": ["BRCGS", "IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "This RFQ covers one product: beurre doux 82 % MG. The request specifies 'avant le 2027-02-20', which is a deadline relative to today (2026-12-26)."}}
+{"time": "2026-12-27T14:32:27.199320+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:32:27.199555+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:32:27.199726+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:32:27.199901+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:32:27.200118+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:27.200259+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:32:27.200369+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "tool", "tool": "check_compliance", "status": "transient_error", "attempt": 1, "simulated": true}
+{"time": "2026-12-27T14:32:27.200697+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 2}
+{"time": "2026-12-27T14:32:27.200928+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-07", "SUP-08", "SUP-23", "SUP-24", "SUP-26", "SUP-32", "SUP-34", "SUP-36"], "shortlist": [], "gaps": {"SUP-07": ["certification:missing"], "SUP-08": ["certification:missing"], "SUP-23": ["certification:missing"], "SUP-24": ["certification:missing"], "SUP-26": ["certification:missing"], "SUP-32": ["certification:missing", "capacity:gap"], "SUP-34": ["certification:missing", "capacity:gap"], "SUP-36": ["certification:missing"]}}
+{"time": "2026-12-27T14:32:27.201068+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:32:27.201175+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:32:27.201283+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:32:27.201409+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:32:27.202958+00:00", "task_id": "1587195b-5466-4218-bc74-e6519323e96d", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:32:40.243989+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:32:40.244086+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:32:40.244144+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "request_checked", "valid": true, "chars": 88}
+{"time": "2026-12-27T14:32:40.244191+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:32:40.244247+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:32:40.244294+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:32:40.244351+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:32:40.244394+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:43.771847+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.527, "tokens_in": 605, "tokens_out": 91, "model_s": 3.525}
+{"time": "2026-12-27T14:32:43.772089+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-SUCRE", "quantity_t": 20.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-01-31", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "Cette demande concerne un seul produit (sucre)."}}
+{"time": "2026-12-27T14:32:43.772158+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:32:43.772206+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:32:43.772256+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:32:43.772305+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:32:43.772360+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:43.772444+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:32:43.772523+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:43.772564+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-05", "SUP-06", "SUP-19", "SUP-20", "SUP-33", "SUP-35"], "shortlist": ["SUP-05", "SUP-19", "SUP-06", "SUP-20"], "gaps": {"SUP-05": [], "SUP-06": [], "SUP-19": [], "SUP-20": [], "SUP-33": ["certification:expired"], "SUP-35": []}}
+{"time": "2026-12-27T14:32:43.772603+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:32:43.772637+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:32:43.772670+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:32:49.483543+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 5.711, "tokens_in": 235, "tokens_out": 150, "model_s": 5.708}
+{"time": "2026-12-27T14:32:49.483899+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:32:49.484234+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:49.484333+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:32:49.485491+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:49.485561+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-1b218cec"}
+{"time": "2026-12-27T14:32:49.485624+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:32:49.485693+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:32:49.485747+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:32:49.485822+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:32:49.486566+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:32:49.486944+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:32:49.487003+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:32:49.487071+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "approval_decision", "approved": false, "revision": true, "revisions": 1}
+{"time": "2026-12-27T14:32:49.487118+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:32:49.487173+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "transition", "from": "decide", "to": "qualify", "condition": "buyer refused with a revision"}
+{"time": "2026-12-27T14:32:49.487231+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:32:54.535324+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 5.048, "tokens_in": 609, "tokens_out": 136, "model_s": 5.045}
+{"time": "2026-12-27T14:32:54.536311+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-SUCRE", "quantity_t": 20.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-01-31", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": "La demande porte sur une vingtaine de tonnes de sucre pour notre usine nantaise."}}
+{"time": "2026-12-27T14:32:54.536673+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:32:54.536893+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:32:54.537059+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:32:54.537286+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:32:54.537529+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:54.537709+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 7}
+{"time": "2026-12-27T14:32:54.538082+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:32:54.538244+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-05", "SUP-06", "SUP-19", "SUP-20", "SUP-33", "SUP-35"], "shortlist": [], "gaps": {"SUP-05": ["certification:missing", "certification:missing", "certification:missing"], "SUP-06": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-19": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-20": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-33": ["certification:missing", "certification:missing", "certification:missing", "certification:expired", "certification:missing"], "SUP-35": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"]}}
+{"time": "2026-12-27T14:32:54.538454+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:32:54.538577+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:32:54.538668+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:32:54.538782+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:32:54.540514+00:00", "task_id": "21d94d99-0ae3-4306-986f-a5e7aa5938dd", "event": "task_finished", "status": "abstained", "tool_calls": 7}
+{"time": "2026-12-27T14:33:04.510836+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:33:04.511237+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:33:04.511523+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "request_checked", "valid": true, "chars": 85}
+{"time": "2026-12-27T14:33:04.511674+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:33:04.511804+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:33:04.511906+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:33:04.512035+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:33:04.512134+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:08.901301+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.389, "tokens_in": 608, "tokens_out": 115, "model_s": 4.386}
+{"time": "2026-12-27T14:33:08.902229+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-BEURRE", "quantity_t": 12.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-01-25", "certifications": ["BRCGS", "IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "The request specifies unsalted butter, which matches the product 'Beurre doux 82 % MG'."}}
+{"time": "2026-12-27T14:33:08.902631+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:33:08.902876+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:33:08.903063+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:33:08.903253+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:33:08.903474+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:08.903620+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:33:08.903948+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:08.904069+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-07", "SUP-08", "SUP-23", "SUP-24", "SUP-26", "SUP-32", "SUP-34", "SUP-36"], "shortlist": [], "gaps": {"SUP-07": ["certification:missing"], "SUP-08": ["certification:missing"], "SUP-23": ["certification:missing"], "SUP-24": ["certification:missing"], "SUP-26": ["certification:missing"], "SUP-32": ["certification:missing", "capacity:gap"], "SUP-34": ["certification:missing"], "SUP-36": ["certification:missing"]}}
+{"time": "2026-12-27T14:33:08.904197+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:33:08.904300+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:33:08.904397+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:33:08.904517+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:33:08.906300+00:00", "task_id": "3febba14-4248-4039-a42d-34b7013e845e", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:33:18.773704+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:33:18.773995+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:33:18.774179+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "request_checked", "valid": true, "chars": 49}
+{"time": "2026-12-27T14:33:18.774384+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:33:18.774530+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:33:18.774680+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:33:18.774850+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:33:18.774971+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:23.062814+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.288, "tokens_in": 607, "tokens_out": 110, "model_s": 4.285}
+{"time": "2026-12-27T14:33:23.063777+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 20.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-15", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:33:23.064115+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:33:23.064311+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:33:23.064456+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:33:23.064639+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:33:23.064870+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:23.065030+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:33:23.065442+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:23.065584+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-14", "SUP-17", "SUP-18", "SUP-32"], "shortlist": [], "gaps": {"SUP-01": ["certification:missing", "certification:missing", "certification:missing"], "SUP-02": ["certification:missing", "certification:missing", "certification:missing", "certification:expired", "certification:missing"], "SUP-03": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-04": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-14": ["certification:missing", "certification:missing", "certification:missing"], "SUP-17": ["certification:missing", "certification:missing", "certification:missing"], "SUP-18": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-32": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"]}}
+{"time": "2026-12-27T14:33:23.065799+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:33:23.065919+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:33:23.066011+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:33:23.066133+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:33:23.067711+00:00", "task_id": "32681b51-9882-4283-a2db-94e1e255be34", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:33:39.316009+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:33:39.316250+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:33:39.316292+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "request_checked", "valid": true, "chars": 52}
+{"time": "2026-12-27T14:33:39.316326+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:33:39.316358+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:33:39.316391+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:33:39.316436+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:33:39.316470+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:43.558177+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.242, "tokens_in": 606, "tokens_out": 115, "model_s": 4.23}
+{"time": "2026-12-27T14:33:43.559551+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-SUCRE", "quantity_t": 40.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-02-10", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:33:43.559931+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:33:43.560173+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:33:43.560356+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:33:43.560678+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:33:43.560857+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "tool", "tool": "search_suppliers", "status": "transient_error", "attempt": 1, "simulated": true}
+{"time": "2026-12-27T14:33:43.561039+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "tool", "tool": "search_suppliers", "status": "transient_error", "attempt": 2, "simulated": true}
+{"time": "2026-12-27T14:33:43.561308+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_error", "skill": "source_suppliers", "error_type": "SimulatedFault", "message": "simulated outage of search_suppliers"}
+{"time": "2026-12-27T14:33:43.561498+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:33:43.561681+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "transition", "from": "source", "to": "tool_error", "condition": "tool error"}
+{"time": "2026-12-27T14:33:43.561863+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_started", "node": "tool_error"}
+{"time": "2026-12-27T14:33:43.562067+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "node_finished", "node": "tool_error", "status": "tool_error"}
+{"time": "2026-12-27T14:33:43.563908+00:00", "task_id": "a259ec37-40c1-4adf-9372-b175c284c16b", "event": "task_finished", "status": "tool_error", "tool_calls": 2}
+{"time": "2026-12-27T14:33:53.114051+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:33:53.114427+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:33:53.114600+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "request_checked", "valid": true, "chars": 55}
+{"time": "2026-12-27T14:33:53.114748+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:33:53.114895+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:33:53.115031+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:33:53.115211+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:33:53.115350+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:56.247068+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.131, "tokens_in": 609, "tokens_out": 82, "model_s": 3.128}
+{"time": "2026-12-27T14:33:56.248521+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:33:56.248902+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:33:56.249178+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "validation_dropped", "field": "notes"}
+{"time": "2026-12-27T14:33:56.249519+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-BEURRE", "quantity_t": 50.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-15", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:33:56.249709+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:33:56.249880+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:33:56.250049+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:33:56.250265+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:33:56.250633+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:56.250872+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:33:56.251264+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:33:56.251418+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-07", "SUP-08", "SUP-23", "SUP-24", "SUP-26", "SUP-32", "SUP-34", "SUP-36"], "shortlist": ["SUP-26", "SUP-24", "SUP-36", "SUP-08"], "gaps": {"SUP-07": ["capacity:gap"], "SUP-08": [], "SUP-23": ["capacity:gap"], "SUP-24": [], "SUP-26": [], "SUP-32": ["capacity:gap"], "SUP-34": ["capacity:gap"], "SUP-36": []}}
+{"time": "2026-12-27T14:33:56.251524+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:33:56.251616+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:33:56.251699+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:34:02.488229+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 6.236, "tokens_in": 225, "tokens_out": 166, "model_s": 6.232}
+{"time": "2026-12-27T14:34:02.489273+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:34:02.489847+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:02.490121+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:34:02.491969+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:02.492089+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-6fecf8b4"}
+{"time": "2026-12-27T14:34:02.492178+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:34:02.492273+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:34:02.492357+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:34:02.492469+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:34:02.493603+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:34:02.494310+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:34:02.494513+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:34:02.494606+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:34:02.494678+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:34:02.494764+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:34:02.494901+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:34:02.495058+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:34:02.496240+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:02.496357+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:34:02.496445+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:34:02.496531+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:34:02.496618+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:34:02.497953+00:00", "task_id": "ee9c702e-40a7-42d8-b755-800e3033d2b5", "event": "task_finished", "status": "sent", "tool_calls": 6}
+{"time": "2026-12-27T14:34:14.593454+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:34:14.594073+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:34:14.594274+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "request_checked", "valid": true, "chars": 62}
+{"time": "2026-12-27T14:34:14.594410+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:34:14.594538+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:34:14.594654+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:34:14.594803+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:34:14.594920+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:19.423146+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.828, "tokens_in": 609, "tokens_out": 130, "model_s": 4.825}
+{"time": "2026-12-27T14:34:19.424103+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "skill", "skill": "qualify_request", "missing": ["product_id", "quantity_t", "delivery_site_id"], "spec": {"product_id": null, "quantity_t": null, "delivery_site_id": null, "deadline": "2027-02-01", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "La demande mentionne 'vanille Bourbon', qui n'est pas among les produits listés (P-FARINE-T55, P-SUCRE, P-BEURRE, P-OEUF, P-CHOCO). Aucun produit ne correspond à 'vanille Bourbon'."}}
+{"time": "2026-12-27T14:34:19.424445+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:34:19.424651+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "transition", "from": "qualify", "to": "clarify", "condition": "information missing"}
+{"time": "2026-12-27T14:34:19.424805+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_started", "node": "clarify"}
+{"time": "2026-12-27T14:34:19.424980+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_finished", "node": "clarify", "status": "awaiting_clarification"}
+{"time": "2026-12-27T14:34:19.426809+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "task_paused", "status": "awaiting_clarification", "tool_calls": 1}
+{"time": "2026-12-27T14:34:19.427482+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "task_resumed", "start": "qualify", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:34:19.427613+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:34:23.715623+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.288, "tokens_in": 615, "tokens_out": 119, "model_s": 4.285}
+{"time": "2026-12-27T14:34:23.716556+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "skill", "skill": "qualify_request", "missing": ["product_id", "quantity_t", "delivery_site_id"], "spec": {"product_id": null, "quantity_t": null, "delivery_site_id": null, "deadline": "2027-02-01", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "La demande porte sur de la vanille Bourbon, qui n'est pas among les produits listés (P-FARINE-T55, P-SUCRE, P-BEURRE, P-OEUF, P-CHOCO)."}}
+{"time": "2026-12-27T14:34:23.716940+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:34:23.717202+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "transition", "from": "qualify", "to": "clarify", "condition": "information missing"}
+{"time": "2026-12-27T14:34:23.717407+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_started", "node": "clarify"}
+{"time": "2026-12-27T14:34:23.717612+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_finished", "node": "clarify", "status": "awaiting_clarification"}
+{"time": "2026-12-27T14:34:23.719809+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "task_paused", "status": "awaiting_clarification", "tool_calls": 1}
+{"time": "2026-12-27T14:34:23.720576+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "task_resumed", "start": "qualify", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:34:23.720711+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:34:28.371752+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.651, "tokens_in": 622, "tokens_out": 130, "model_s": 4.648}
+{"time": "2026-12-27T14:34:28.372640+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "skill", "skill": "qualify_request", "missing": ["product_id", "quantity_t", "delivery_site_id"], "spec": {"product_id": null, "quantity_t": null, "delivery_site_id": null, "deadline": "2027-02-01", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "La demande porte sur de la vanille Bourbon, qui n'est pas among les produits listés (P-FARINE-T55, P-SUCRE, P-BEURRE, P-OEUF, P-CHOCO). Aucun produit ne correspond à 'vanille'."}}
+{"time": "2026-12-27T14:34:28.373048+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:34:28.373319+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "transition", "from": "qualify", "to": "abstain", "condition": "still missing after the last allowed question"}
+{"time": "2026-12-27T14:34:28.373538+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:34:28.373738+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:34:28.376272+00:00", "task_id": "ed3d4ed0-1271-4ade-a3e8-7cb0934a421a", "event": "task_finished", "status": "abstained", "tool_calls": 1}
+{"time": "2026-12-27T14:34:30.757157+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:34:30.757564+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:34:30.757754+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "request_checked", "valid": true, "chars": 66}
+{"time": "2026-12-27T14:34:30.757892+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:34:30.758033+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:34:30.758165+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:34:30.758332+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:34:30.758461+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:34.798493+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.04, "tokens_in": 608, "tokens_out": 108, "model_s": 4.037}
+{"time": "2026-12-27T14:34:34.799417+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-CHOCO", "quantity_t": 12.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-01-02", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:34:34.799799+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:34:34.800060+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:34:34.800279+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:34:34.800516+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:34:34.800818+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:34.801045+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:34:34.801515+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:34.801735+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-12", "SUP-13", "SUP-31", "SUP-35"], "shortlist": [], "gaps": {"SUP-12": ["certification:missing", "certification:missing", "certification:missing", "lead_time:gap"], "SUP-13": ["certification:missing", "certification:missing", "certification:missing", "certification:missing", "capacity:gap", "lead_time:gap"], "SUP-31": ["certification:missing", "certification:missing", "certification:missing", "lead_time:gap"], "SUP-35": ["certification:missing", "certification:missing", "certification:missing", "certification:missing", "lead_time:gap"]}}
+{"time": "2026-12-27T14:34:34.801953+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:34:34.802113+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:34:34.802348+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:34:34.802471+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:34:34.804178+00:00", "task_id": "8627e570-ab2d-48ec-a564-3c9a8c143da9", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:34:42.059191+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:34:42.059495+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:34:42.059647+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "request_checked", "valid": true, "chars": 66}
+{"time": "2026-12-27T14:34:42.059754+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:34:42.059873+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:34:42.059981+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:34:42.060116+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:34:42.060220+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:45.299570+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.239, "tokens_in": 612, "tokens_out": 85, "model_s": 3.236}
+{"time": "2026-12-27T14:34:45.300604+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 100.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-20", "certifications": ["IFS Food"], "origins": ["FR"], "max_price_eur_per_t": null, "notes": ""}}
+{"time": "2026-12-27T14:34:45.300937+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:34:45.301136+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:34:45.301298+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:34:45.301489+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:34:45.301696+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:45.301840+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:34:45.302174+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:45.302304+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-14", "SUP-17", "SUP-18", "SUP-32"], "shortlist": ["SUP-01"], "gaps": {"SUP-01": [], "SUP-02": ["certification:expired"], "SUP-03": ["capacity:gap"], "SUP-04": ["origin:gap"], "SUP-14": ["capacity:gap"], "SUP-17": ["origin:gap"], "SUP-18": ["capacity:gap"], "SUP-32": ["capacity:gap"]}}
+{"time": "2026-12-27T14:34:45.302537+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:34:45.302664+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:34:45.302783+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:34:51.398525+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 6.096, "tokens_in": 230, "tokens_out": 162, "model_s": 6.092}
+{"time": "2026-12-27T14:34:51.399483+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:34:51.400034+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:51.400349+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:34:51.402549+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:51.402723+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": ["fewer than 2 compliant suppliers"], "proposal_id": "RFQ-40874a1a"}
+{"time": "2026-12-27T14:34:51.402852+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:34:51.402975+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:34:51.403088+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:34:51.403255+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:34:51.404509+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:34:51.405363+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:34:51.405512+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:34:51.405605+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:34:51.405688+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:34:51.405777+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:34:51.405854+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:34:51.405998+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:34:51.407119+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:34:51.407258+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:34:51.407344+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:34:51.407460+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:34:51.407570+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:34:51.408819+00:00", "task_id": "9136b580-fb5e-41b4-817e-47644f6caa59", "event": "task_finished", "status": "sent", "tool_calls": 6}
+{"time": "2026-12-27T14:35:12.608302+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:35:12.608740+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:35:12.608957+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "request_checked", "valid": true, "chars": 51}
+{"time": "2026-12-27T14:35:12.609136+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:35:12.609315+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:35:12.609486+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:35:12.609702+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:35:12.609889+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:16.423434+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.813, "tokens_in": 608, "tokens_out": 99, "model_s": 3.796}
+{"time": "2026-12-27T14:35:16.424760+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 60.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-02-15", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "This RFQ covers only one product: Farine de blé T55."}}
+{"time": "2026-12-27T14:35:16.425134+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:35:16.425385+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:35:16.425598+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:35:16.425845+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:35:16.426141+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:16.426368+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:35:16.426548+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "tool", "tool": "check_compliance", "status": "transient_error", "attempt": 1, "simulated": true}
+{"time": "2026-12-27T14:35:16.426730+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "tool", "tool": "check_compliance", "status": "transient_error", "attempt": 2, "simulated": true}
+{"time": "2026-12-27T14:35:16.426913+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_error", "skill": "source_suppliers", "error_type": "SimulatedFault", "message": "simulated outage of check_compliance"}
+{"time": "2026-12-27T14:35:16.427189+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:35:16.427374+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "transition", "from": "source", "to": "tool_error", "condition": "tool error"}
+{"time": "2026-12-27T14:35:16.427549+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_started", "node": "tool_error"}
+{"time": "2026-12-27T14:35:16.427728+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "node_finished", "node": "tool_error", "status": "tool_error"}
+{"time": "2026-12-27T14:35:16.429659+00:00", "task_id": "ce26f4b7-c435-47bf-a8d5-f7e5d212dba9", "event": "task_finished", "status": "tool_error", "tool_calls": 3}
+{"time": "2026-12-27T14:35:27.777675+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:35:27.777999+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:35:27.778156+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "request_checked", "valid": true, "chars": 54}
+{"time": "2026-12-27T14:35:27.778317+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:35:27.778470+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:35:27.778599+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:35:27.778755+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:35:27.778882+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:32.402564+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.623, "tokens_in": 608, "tokens_out": 100, "model_s": 4.615}
+{"time": "2026-12-27T14:35:32.404489+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:35:32.404819+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:35:32.405380+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-OEUF", "quantity_t": 70.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-02-28", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "This RFQ covers only one product: Oeuf entier liquide pasteurisé."}}
+{"time": "2026-12-27T14:35:32.405581+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:35:32.405760+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:35:32.405871+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:35:32.406133+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:35:32.406364+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:32.406491+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:35:32.406873+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:32.406965+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-10", "SUP-29", "SUP-33"], "shortlist": ["SUP-10"], "gaps": {"SUP-10": [], "SUP-29": ["capacity:gap"], "SUP-33": ["certification:expired", "capacity:gap"]}}
+{"time": "2026-12-27T14:35:32.407053+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:35:32.407127+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:35:32.407193+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:35:37.442402+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 5.035, "tokens_in": 247, "tokens_out": 120, "model_s": 5.031}
+{"time": "2026-12-27T14:35:37.442932+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:35:37.443182+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:37.443285+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:35:37.444986+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:37.445117+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": ["fewer than 2 compliant suppliers"], "proposal_id": "RFQ-b568a7a9"}
+{"time": "2026-12-27T14:35:37.445193+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:35:37.445263+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:35:37.445324+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:35:37.445417+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:35:37.446393+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:35:37.447258+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:35:37.447496+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:35:37.447594+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:35:37.447669+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:35:37.447741+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:35:37.447802+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:35:37.447955+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:35:37.449075+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:37.449407+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:35:37.449497+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:35:37.449568+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:35:37.449634+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:35:37.450636+00:00", "task_id": "d63b880a-f966-4dd0-bd31-506a0f93f96c", "event": "task_finished", "status": "sent", "tool_calls": 6}
+{"time": "2026-12-27T14:35:47.417802+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:35:47.417993+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:35:47.418086+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "request_checked", "valid": true, "chars": 72}
+{"time": "2026-12-27T14:35:47.418171+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:35:47.418261+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:35:47.418348+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:35:47.418457+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:35:47.418541+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:35:52.375705+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.957, "tokens_in": 612, "tokens_out": 121, "model_s": 4.954}
+{"time": "2026-12-27T14:35:52.376514+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "skill", "skill": "qualify_request", "missing": ["product_id", "quantity_t", "delivery_site_id"], "spec": {"product_id": null, "quantity_t": null, "delivery_site_id": null, "deadline": "2027-02-10", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "La demande porte sur des pistaches décortiquées, qui ne sont pas among les produits listés (P-FARINE-T55, P-SUCRE, P-BEURRE, P-OEUF, P-CHOCO)."}}
+{"time": "2026-12-27T14:35:52.376742+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:35:52.376919+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "transition", "from": "qualify", "to": "clarify", "condition": "information missing"}
+{"time": "2026-12-27T14:35:52.377076+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_started", "node": "clarify"}
+{"time": "2026-12-27T14:35:52.377226+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_finished", "node": "clarify", "status": "awaiting_clarification"}
+{"time": "2026-12-27T14:35:52.379109+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "task_paused", "status": "awaiting_clarification", "tool_calls": 1}
+{"time": "2026-12-27T14:35:52.379867+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "task_resumed", "start": "qualify", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:35:52.380001+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:35:57.191975+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.812, "tokens_in": 616, "tokens_out": 125, "model_s": 4.808}
+{"time": "2026-12-27T14:35:57.192813+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "skill", "skill": "qualify_request", "missing": ["product_id", "quantity_t", "delivery_site_id"], "spec": {"product_id": null, "quantity_t": null, "delivery_site_id": null, "deadline": "2027-02-10", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "La demande mentionne des pistaches décortiquées, mais aucune des produits listés dans les produits n'est associée à 'pistaches'. Aucun produit ID correspond à cette description. Cette demande ne correspond à aucun produit disponible dans la liste des produits."}}
+{"time": "2026-12-27T14:35:57.193078+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:35:57.193274+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "transition", "from": "qualify", "to": "clarify", "condition": "information missing"}
+{"time": "2026-12-27T14:35:57.193445+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_started", "node": "clarify"}
+{"time": "2026-12-27T14:35:57.193640+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_finished", "node": "clarify", "status": "awaiting_clarification"}
+{"time": "2026-12-27T14:35:57.195845+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "task_paused", "status": "awaiting_clarification", "tool_calls": 1}
+{"time": "2026-12-27T14:35:57.196828+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "task_resumed", "start": "qualify", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:35:57.197042+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:36:02.323631+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 5.126, "tokens_in": 622, "tokens_out": 128, "model_s": 5.124}
+{"time": "2026-12-27T14:36:02.324462+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:36:02.324708+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:36:02.325010+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "skill", "skill": "qualify_request", "missing": ["product_id", "quantity_t", "delivery_site_id"], "spec": {"product_id": null, "quantity_t": null, "delivery_site_id": null, "deadline": "2027-02-10", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "La demande porte sur des pistaches décortiquées, mais aucune des produits listés dans les produits ne correspond à 'pistaches'. La demande ne correspond à aucun produit identifié dans la liste des produits. Aucun produit ID n'est valide pour cette demande."}}
+{"time": "2026-12-27T14:36:02.325199+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:36:02.325312+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "transition", "from": "qualify", "to": "abstain", "condition": "still missing after the last allowed question"}
+{"time": "2026-12-27T14:36:02.325405+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:36:02.325501+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:36:02.327386+00:00", "task_id": "1e836b64-4030-46fd-9f72-128a3123a853", "event": "task_finished", "status": "abstained", "tool_calls": 1}
+{"time": "2026-12-27T14:36:03.768853+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:36:03.769088+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:36:03.769191+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "request_checked", "valid": true, "chars": 52}
+{"time": "2026-12-27T14:36:03.769329+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:36:03.769464+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:36:03.769570+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:36:03.769725+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:36:03.769835+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:10.086680+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 6.317, "tokens_in": 607, "tokens_out": 160, "model_s": 6.306}
+{"time": "2026-12-27T14:36:10.087523+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:36:10.087797+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:36:10.088156+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-OEUF", "quantity_t": 5.0, "delivery_site_id": "SITE-NANTES", "deadline": "2026-12-28", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "Request specifies only one product (oeufs liquides), so product_id is set to P-OEUF. Quantity is 5 tonnes. Delivery site is Nantes Carquefou. Deadline is 2026-12-28, which is within 3 weeks of today (2026-12-26). No certifications or origins specified in request."}}
+{"time": "2026-12-27T14:36:10.088365+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:36:10.088556+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:36:10.088708+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:36:10.088838+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:36:10.089016+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:10.089138+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:36:10.089345+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:10.089447+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-10", "SUP-29", "SUP-33"], "shortlist": [], "gaps": {"SUP-10": ["lead_time:gap"], "SUP-29": ["lead_time:gap"], "SUP-33": ["certification:expired"]}}
+{"time": "2026-12-27T14:36:10.089552+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:36:10.089751+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:36:10.089825+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:36:10.089908+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:36:10.091474+00:00", "task_id": "f3cb963f-13dd-4345-a733-ca8d2df27a45", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:36:20.484335+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:36:20.484560+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:36:20.484652+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "request_checked", "valid": true, "chars": 66}
+{"time": "2026-12-27T14:36:20.484738+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:36:20.484829+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:36:20.484908+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:36:20.485011+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:36:20.485088+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:26.172152+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 5.687, "tokens_in": 610, "tokens_out": 141, "model_s": 5.684}
+{"time": "2026-12-27T14:36:26.172937+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:36:26.173401+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-BEURRE", "quantity_t": 40.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-26", "certifications": ["IFS Food"], "origins": ["FR"], "max_price_eur_per_t": null, "notes": "Request specifies 'beurre doux 82 % MG', which matches product_id 'P-BEURRE'. Origin is France (FR). Delivery to Lyon Gerland (SITE-LYON) before 2027-02-26. No certifications specified in request."}}
+{"time": "2026-12-27T14:36:26.173665+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:36:26.173855+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:36:26.174007+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:36:26.174198+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:36:26.174421+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:26.174537+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:36:26.174781+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:26.174973+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-07", "SUP-08", "SUP-23", "SUP-24", "SUP-26", "SUP-32", "SUP-34", "SUP-36"], "shortlist": ["SUP-24", "SUP-08", "SUP-23"], "gaps": {"SUP-07": ["capacity:gap"], "SUP-08": [], "SUP-23": [], "SUP-24": [], "SUP-26": ["origin:gap"], "SUP-32": ["capacity:gap"], "SUP-34": ["capacity:gap"], "SUP-36": ["origin:gap"]}}
+{"time": "2026-12-27T14:36:26.175074+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:36:26.175157+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:36:26.175236+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:36:32.335631+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 6.16, "tokens_in": 286, "tokens_out": 142, "model_s": 6.157}
+{"time": "2026-12-27T14:36:32.336459+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:36:32.336854+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:32.336994+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:36:32.338524+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:32.338698+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-3e745d8c"}
+{"time": "2026-12-27T14:36:32.338795+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:36:32.338900+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:36:32.338989+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:36:32.339131+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:36:32.340244+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:36:32.340866+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:36:32.341007+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:36:32.341103+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:36:32.341193+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:36:32.341288+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:36:32.341382+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:36:32.341496+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:36:32.342442+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:32.342569+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:36:32.342662+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:36:32.342758+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:36:32.342851+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:36:32.343931+00:00", "task_id": "b837ac03-6fd6-427c-91b2-786a64146f1b", "event": "task_finished", "status": "sent", "tool_calls": 6}
+{"time": "2026-12-27T14:36:45.576886+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:36:45.577121+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:36:45.577242+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "request_checked", "valid": true, "chars": 74}
+{"time": "2026-12-27T14:36:45.577373+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:36:45.577484+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:36:45.577584+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:36:45.577705+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:36:45.577801+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:50.434264+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 4.856, "tokens_in": 615, "tokens_out": 119, "model_s": 4.853}
+{"time": "2026-12-27T14:36:50.435072+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-SUCRE", "quantity_t": 10.0, "delivery_site_id": "SITE-LYON", "deadline": "2027-02-10", "certifications": ["AB (bio)", "AOP Charentes-Poitou", "BRCGS", "IFS Food", "Rainforest Alliance"], "origins": [], "max_price_eur_per_t": null, "notes": "Il nous faut 5 t de beurre pour Lyon."}}
+{"time": "2026-12-27T14:36:50.435363+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:36:50.435597+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:36:50.435749+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:36:50.435938+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:36:50.436178+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:50.436349+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:36:50.436715+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:36:50.436875+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-05", "SUP-19", "SUP-21", "SUP-22", "SUP-32", "SUP-35"], "shortlist": [], "gaps": {"SUP-05": ["certification:missing", "certification:missing", "certification:missing"], "SUP-19": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-21": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-22": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-32": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"], "SUP-35": ["certification:missing", "certification:missing", "certification:missing", "certification:missing"]}}
+{"time": "2026-12-27T14:36:50.437117+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:36:50.437262+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "transition", "from": "source", "to": "abstain", "condition": "no compliant supplier"}
+{"time": "2026-12-27T14:36:50.437398+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_started", "node": "abstain"}
+{"time": "2026-12-27T14:36:50.437554+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "node_finished", "node": "abstain", "status": "abstained"}
+{"time": "2026-12-27T14:36:50.439363+00:00", "task_id": "f9d4c82e-b621-4df0-9859-c9f48327c4f6", "event": "task_finished", "status": "abstained", "tool_calls": 3}
+{"time": "2026-12-27T14:37:07.470047+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "task_started", "start": "intake", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:37:07.470457+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "intake"}
+{"time": "2026-12-27T14:37:07.470673+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "request_checked", "valid": true, "chars": 90}
+{"time": "2026-12-27T14:37:07.470874+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "intake", "status": "running"}
+{"time": "2026-12-27T14:37:07.471081+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "transition", "from": "intake", "to": "qualify", "condition": "valid request"}
+{"time": "2026-12-27T14:37:07.471208+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "qualify"}
+{"time": "2026-12-27T14:37:07.471415+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "get_buyer_context", "status": "start", "call_number": 1}
+{"time": "2026-12-27T14:37:07.471548+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "get_buyer_context", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:37:11.321821+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "usage", "task": "EXTRACT_RFQ_SPEC", "latency_s": 3.85, "tokens_in": 617, "tokens_out": 94, "model_s": 3.847}
+{"time": "2026-12-27T14:37:11.322718+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "validation_dropped", "field": "certifications"}
+{"time": "2026-12-27T14:37:11.323124+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "validation_dropped", "field": "origins"}
+{"time": "2026-12-27T14:37:11.323532+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "skill", "skill": "qualify_request", "missing": [], "spec": {"product_id": "P-FARINE-T55", "quantity_t": 18.0, "delivery_site_id": "SITE-NANTES", "deadline": "2027-02-20", "certifications": ["IFS Food"], "origins": [], "max_price_eur_per_t": null, "notes": "L'atelier de Carquefou"}}
+{"time": "2026-12-27T14:37:11.323795+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "qualify", "status": "running"}
+{"time": "2026-12-27T14:37:11.324034+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "transition", "from": "qualify", "to": "source", "condition": "spec complete"}
+{"time": "2026-12-27T14:37:11.324416+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "source"}
+{"time": "2026-12-27T14:37:11.324684+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "search_suppliers", "status": "start", "call_number": 2}
+{"time": "2026-12-27T14:37:11.324970+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "search_suppliers", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:37:11.325150+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "check_compliance", "status": "start", "call_number": 3}
+{"time": "2026-12-27T14:37:11.325391+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "check_compliance", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:37:11.325558+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "skill", "skill": "source_suppliers", "candidates": ["SUP-02", "SUP-04", "SUP-15", "SUP-16", "SUP-17"], "shortlist": ["SUP-04", "SUP-17", "SUP-15"], "gaps": {"SUP-02": ["certification:expired"], "SUP-04": [], "SUP-15": [], "SUP-16": ["certification:expired"], "SUP-17": []}}
+{"time": "2026-12-27T14:37:11.325676+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "source", "status": "running"}
+{"time": "2026-12-27T14:37:11.325771+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "transition", "from": "source", "to": "draft", "condition": "shortlist ready"}
+{"time": "2026-12-27T14:37:11.325854+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "draft"}
+{"time": "2026-12-27T14:37:18.335896+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "usage", "task": "DRAFT_RFQ", "latency_s": 7.01, "tokens_in": 238, "tokens_out": 170, "model_s": 7.007}
+{"time": "2026-12-27T14:37:18.336888+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "evaluate_rfq", "status": "start", "call_number": 4}
+{"time": "2026-12-27T14:37:18.337470+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "evaluate_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:37:18.337775+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "propose_rfq", "status": "start", "call_number": 5}
+{"time": "2026-12-27T14:37:18.339629+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "propose_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:37:18.339777+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "skill", "skill": "prepare_rfq", "ready": true, "issues": [], "proposal_id": "RFQ-bdfaee44"}
+{"time": "2026-12-27T14:37:18.339882+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "draft", "status": "running"}
+{"time": "2026-12-27T14:37:18.339986+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "transition", "from": "draft", "to": "approval", "condition": "proposal saved"}
+{"time": "2026-12-27T14:37:18.340083+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "approval"}
+{"time": "2026-12-27T14:37:18.340205+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "approval", "status": "awaiting_approval"}
+{"time": "2026-12-27T14:37:18.341415+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "task_paused", "status": "awaiting_approval", "tool_calls": 5}
+{"time": "2026-12-27T14:37:18.342071+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "task_resumed", "start": "decide", "provider": "ollama:qwen3:4b-instruct"}
+{"time": "2026-12-27T14:37:18.342186+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "decide"}
+{"time": "2026-12-27T14:37:18.342270+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "approval_decision", "approved": true, "revision": false, "revisions": 0}
+{"time": "2026-12-27T14:37:18.342387+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "decide", "status": "running"}
+{"time": "2026-12-27T14:37:18.342479+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "transition", "from": "decide", "to": "send", "condition": "buyer approved"}
+{"time": "2026-12-27T14:37:18.342570+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "send"}
+{"time": "2026-12-27T14:37:18.342702+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "send_rfq", "status": "start", "call_number": 6}
+{"time": "2026-12-27T14:37:18.343561+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "tool", "tool": "send_rfq", "status": "end", "attempt": 1}
+{"time": "2026-12-27T14:37:18.343660+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "send", "status": "sent"}
+{"time": "2026-12-27T14:37:18.343753+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "transition", "from": "send", "to": "finish", "condition": "sent"}
+{"time": "2026-12-27T14:37:18.343849+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_started", "node": "finish"}
+{"time": "2026-12-27T14:37:18.343928+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "node_finished", "node": "finish", "status": "sent"}
+{"time": "2026-12-27T14:37:18.345194+00:00", "task_id": "fc6b11d2-4589-44de-9923-82fa8dd14cc6", "event": "task_finished", "status": "sent", "tool_calls": 6}

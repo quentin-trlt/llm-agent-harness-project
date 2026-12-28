@@ -1,0 +1,9 @@
+{
+  "buyer_id": "BUY-001",
+  "company": "Biscuiterie des Trois Vallées (fictional)",
+  "default_certifications": ["IFS Food"],
+  "sites": [
+    {"site_id": "SITE-LYON", "label": "Lyon Gerland", "country": "FR", "region": "Auvergne-Rhône-Alpes"},
+    {"site_id": "SITE-NANTES", "label": "Nantes Carquefou", "country": "FR", "region": "Pays de la Loire"}
+  ]
+}

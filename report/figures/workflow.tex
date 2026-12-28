@@ -1,0 +1,50 @@
+% Workflow graph of src/rfq_agent/workflows/rfq.py, drawn from docs/ARCHITECTURE.md.
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    proc/.style={rectangle, rounded corners=3pt, draw=black!70, fill=blue!6, minimum width=1.75cm,
+                 minimum height=0.72cm, font=\small\ttfamily},
+    pause/.style={proc, fill=orange!14, double, double distance=1.2pt},
+    final/.style={rectangle, rounded corners=9pt, draw=black!55, fill=black!5, minimum height=0.62cm,
+                  inner xsep=6pt, font=\small\ttfamily},
+    lbl/.style={font=\scriptsize, text=black!75, align=center},
+    edge/.style={->, thick, draw=black!70},
+    resume/.style={->, thick, dashed, draw=orange!80!black},
+]
+\node[proc] (intake) at (0, 0) {intake};
+\node[proc] (qualify) at (3.3, 0) {qualify};
+\node[proc] (source) at (6.6, 0) {source};
+\node[proc] (draft) at (9.9, 0) {draft};
+\node[pause] (approval) at (9.9, -3.6) {approval};
+\node[proc] (decide) at (6.6, -3.6) {decide};
+\node[proc] (send) at (3.3, -3.6) {send};
+\node[final, fill=green!12] (sent) at (0, -3.6) {sent};
+
+\node[lbl] (start) at (0, 1.6) {demande de l'acheteur};
+\node[final] (invalid) at (-3.3, 0) {invalid};
+\node[pause] (clarify) at (1.9, -1.9) {clarify};
+\node[final] (abstain) at (9.4, 1.9) {abstain};
+\node[final] (rejected) at (6.6, -5.1) {rejected};
+\node[final, fill=red!8] (toolerror) at (14.0, 0) {tool\_error};
+\node[lbl] at (14.0, -0.85) {aussi depuis qualify,\\source et send};
+
+\draw[edge] (start) -- (intake);
+\draw[edge] (intake) -- node[lbl, above] {vide ou\\trop long} (invalid);
+\draw[edge] (intake) -- node[lbl, above] {valide} (qualify);
+\draw[edge] (qualify) -- node[lbl, above, pos=0.55] {spec complète} (source);
+\draw[edge] (source) -- node[lbl, above] {shortlist} (draft);
+\draw[edge] (draft) -- node[lbl, above] {erreur d'outil\\ou de modèle} (toolerror);
+\draw[edge] (draft) -- node[lbl, right] {proposition\\enregistrée} (approval);
+\draw[resume] (approval) -- node[lbl, above] {réponse} (decide);
+\draw[edge] (decide) -- node[lbl, above] {validé} (send);
+\draw[edge] (send) -- node[lbl, above] {envoyé} (sent);
+\draw[edge] (decide) -- node[lbl, right] {refus sec} (rejected);
+\draw[edge] (decide.north west) -- node[lbl, sloped, above, pos=0.55] {refus motivé (1 fois)} (qualify.south east);
+
+\draw[edge] ([xshift=-4pt]qualify.south) -- node[lbl, right, pos=0.55] {manque\\une info} (clarify.north east);
+\draw[resume] (clarify.north) -- node[lbl, left, pos=0.4] {réponse} (qualify.south west);
+\draw[edge] (qualify.north) |- node[lbl, above, pos=0.68] {toujours incomplète après la dernière question}
+    (abstain.west);
+\draw[edge] (source.north) -- node[lbl, left, pos=0.5] {aucun\\conforme} (abstain.south west);
+\draw[edge] (draft.north) -- node[lbl, right, pos=0.5] {brouillon\\non prêt} (abstain.south);
+\end{tikzpicture}

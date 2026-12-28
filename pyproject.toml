@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfq-agent"
+version = "0.1.0"
+description = "Agent harness that prepares agri-food requests for quotation (ESILV GenAI project 1)"
+requires-python = ">=3.11"
+dependencies = [
+    "certifi>=2026.11.20",
+    "pydantic>=2.7,<3",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+notebook = ["pandas>=2.2", "matplotlib>=3.8", "ipykernel>=6.29"]
+all = ["streamlit>=1.40", "pytest>=8", "pytest-asyncio>=0.24", "pandas>=2.2", "matplotlib>=3.8", "ipykernel>=6.29"]
+
+[project.scripts]
+rfq-agent = "rfq_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not ollama'"
+markers = ["ollama: needs a running Ollama server with the configured model (run with -m ollama)"]
